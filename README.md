@@ -7,6 +7,11 @@
 
 MZ2k Player のMZ-80Kデモとして収録することを想定して作りました。標準的なMZTテープイメージなので、ほかのMZ-80Kエミュレータでも読み込めます。
 
+## ダウンロード
+- ブラウザですぐ遊ぶ: [MZ2k Player](https://nezipop.github.io/mzplayer/#hakoya)
+- [HAKOYA.mzt](https://github.com/nezipop/hakoya/raw/main/HAKOYA.mzt) … エミュレータ用テープイメージ
+- [HAKOYA.wav](https://github.com/nezipop/hakoya/raw/main/HAKOYA.wav) … 実機のカセット読み込み用の音声(約85秒、44.1kHz 8bit モノラル)。モニタで `LOAD` と入力してから再生します。音量は大きめにしてください。
+
 ## すぐに遊ぶ
 1. `HAKOYA.mzt` をMZ2k Player(またはMZ-80Kエミュレータ)で読み込みます。モニタから `LOAD` すると自動で起動します(ロード/実行アドレス 1200H、5,156バイト)。
 2. タイトル画面でコースを選びます。
@@ -50,11 +55,13 @@ MZ2k Player のMZ-80Kデモとして収録することを想定して作りま�
 | ファイル | 内容 |
 |---|---|
 | `HAKOYA.mzt` | ゲーム本体(MZTテープイメージ) |
+| `HAKOYA.wav` | 実機用カセット音声(`mzt2wav.py` が生成) |
 | `hakoya.bin` | 機械語のみのバイナリ(1200Hから配置) |
 | `hakoya.asm` | Z80ソース(pasmo用) |
 | `data.inc` | ステージと画面文字列のデータ(`build.py` が生成) |
 | `stages.txt` | ステージ原稿(テキストで編集可能) |
 | `build.py` | `data.inc` 生成 → アセンブル → MZT作成を行うスクリプト |
+| `mzt2wav.py` | MZTからMZ-80K形式のカセット音声WAVを作るスクリプト |
 | `DESIGN.md` | 3x3キャラクターのデザインと表示コード一覧 |
 
 ## ビルド方法
@@ -85,6 +92,7 @@ python3 build.py
 
 ## 確認状況と未検証の点
 自作のZ80エミュレータ環境(モニタの GETKY / MELDY を代替)で、全30面を解答手順どおりに操作してクリアできること、アンドゥ・リトライ・面送り・タイトル戻りが正しく動くことを確認しています。
+`HAKOYA.wav` は MZ2k Player のMZ-80Kエミュレーション(テープ信号をパルス単位で読むモニタ)で `LOAD` から読み込み・起動できることを確認しています。
 一方、**実機ROMを使った環境ではまだ確認していません**。特に次の点は未検証です。
 
 - **文字コード**: 3x3キャラクターに使う表示コード(43H / 48H / 47H / 2EH / 55H など)は海外版の文字表をもとにしています。日本版キャラクタROMで形が違う場合は `hakoya.asm` の `D_` 定数や `S_` データを変えてください(一覧は `DESIGN.md`)。
